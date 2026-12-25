@@ -1113,7 +1113,7 @@ footer {
 
         <h2 id="popupTitle"></h2>
 
-        <div id="popupImages" class="popup-images"></div>
+        <div id="popupimages" class="popup-images"></div>
 
         <p id="popupText"></p>
 
@@ -1243,9 +1243,9 @@ function openMemory(memoryKey) {
     document.getElementById("popupText").textContent =
         memory.text;
 
-    const popupImages = document.getElementById("popupImages");
+    const popupimages = document.getElementById("popupimages");
 
-    popupImages.replaceChildren();
+    popupimages.replaceChildren();
 
     let imagePaths = [];
 
@@ -1257,7 +1257,7 @@ function openMemory(memoryKey) {
 
     if (imagePaths.length > 0) {
 
-        popupImages.style.display = "grid";
+        popupimages.style.display = "grid";
 
         imagePaths.forEach((path, index) => {
 
@@ -1270,13 +1270,13 @@ function openMemory(memoryKey) {
                 this.style.display = "none";
             };
 
-            popupImages.appendChild(img);
+            popupimages.appendChild(img);
 
         });
 
     } else {
 
-        popupImages.style.display = "none";
+        popupimages.style.display = "none";
 
     }
 
