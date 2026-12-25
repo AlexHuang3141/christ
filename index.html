@@ -1,0 +1,1853 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For C1M2 ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+    background: #050b1c;
+    color: white;
+    font-family: Georgia, serif;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =========================
+   CHRISTMAS BACKGROUND
+========================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 85%, #173c46 0%, transparent 55%),
+        linear-gradient(180deg, #030817, #111e38 75%, #172b38);
+    z-index: -2;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white, transparent),
+        radial-gradient(2px 2px at 30% 70%, white, transparent),
+        radial-gradient(2px 2px at 70% 15%, white, transparent),
+        radial-gradient(2px 2px at 90% 45%, white, transparent),
+        radial-gradient(2px 2px at 55% 55%, #ffe7a4, transparent),
+        radial-gradient(2px 2px at 20% 85%, white, transparent);
+    background-size: 300px 300px;
+    animation: stars 5s infinite alternate;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes stars {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   PAGE 1: CHRISTMAS
+========================= */
+
+#homePage {
+    display: block;
+    animation: appear 1.2s ease;
+}
+
+.container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 35px;
+}
+
+#scene-container {
+    width: 58%;
+    height: 90vh;
+    min-width: 300px;
+}
+
+#scene-container canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.content {
+    width: 40%;
+    max-width: 490px;
+    text-align: center;
+    padding: 30px;
+    animation: appear 2s ease;
+}
+
+.small-title {
+    color: #e5c98e;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(42px, 5vw, 72px);
+    line-height: 1.15;
+    color: #f9dda0;
+    text-shadow:
+        0 0 15px #d99c46,
+        0 0 35px #b47a35;
+    margin-bottom: 20px;
+}
+
+.name {
+    color: #fff4d9;
+    font-size: clamp(20px, 2vw, 27px);
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.description {
+    font-size: 16px;
+    color: #d4dce9;
+    line-height: 1.9;
+}
+
+.music-box {
+    margin-top: 30px;
+    padding: 23px;
+    border: 1px solid rgba(255, 217, 155, .45);
+    background: rgba(255, 255, 255, .06);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    box-shadow: 0 0 30px #d69b3c15;
+}
+
+.music-box h2 {
+    font-size: 20px;
+    color: #f9dda0;
+    margin-bottom: 10px;
+}
+
+.song-name {
+    font-size: 13px;
+    color: #d4dce9;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 12px 23px;
+    margin: 5px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #b98232, #f6d899);
+    color: #152039;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #e7bc70;
+}
+
+#volume {
+    width: 130px;
+    accent-color: #e6c17c;
+    margin-top: 12px;
+}
+
+.volume-text {
+    font-size: 12px;
+    color: #c8d0de;
+    margin-top: 10px;
+}
+
+.journey-button {
+    margin-top: 24px;
+    padding: 15px 25px;
+    background: linear-gradient(135deg, #a66c2c, #f6d899);
+    font-size: 14px;
+    letter-spacing: .5px;
+}
+
+footer {
+    text-align: center;
+    color: #c9b78e;
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 18px;
+}
+
+/* =========================
+   PAGE 2: OUR JOURNEY
+========================= */
+
+#memoriesPage {
+    display: none;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 10%, #fff8e8, transparent 35%),
+        linear-gradient(145deg, #f9f0df, #f5e6d3 55%, #f8eee1);
+    color: #514033;
+    animation: pageEnter 1s ease;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.memory-header {
+    text-align: center;
+    padding: 75px 20px 35px;
+}
+
+.memory-eyebrow {
+    color: #b18a60;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.memory-header h2 {
+    font-size: clamp(38px, 6vw, 64px);
+    font-weight: normal;
+    color: #76513e;
+    margin-bottom: 15px;
+}
+
+.memory-header p {
+    color: #977a65;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.header-decoration {
+    color: #c89b68;
+    font-size: 22px;
+    margin-top: 22px;
+}
+
+/* Timeline */
+
+.timeline {
+    position: relative;
+    max-width: 1050px;
+    margin: 30px auto 70px;
+    padding: 20px 35px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #c9a477 8%,
+        #c9a477 90%,
+        transparent
+    );
+}
+
+.memory-row {
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    margin: 0 0 65px;
+    min-height: 235px;
+}
+
+.memory-row:nth-child(even) {
+    justify-content: flex-end;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    top: 35px;
+    transform: translateX(-50%);
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #fff8ed;
+    border: 5px solid #c49b6d;
+    box-shadow: 0 0 0 6px rgba(196, 155, 109, .15);
+    z-index: 2;
+}
+
+.memory-card {
+    width: 43%;
+    background: rgba(255, 255, 255, .68);
+    border: 1px solid rgba(190, 153, 111, .28);
+    border-radius: 17px;
+    padding: 17px;
+    box-shadow: 0 12px 35px rgba(110, 75, 43, .09);
+    cursor: pointer;
+    transition: .35s ease;
+    text-align: left;
+    color: #604a3a;
+}
+
+.memory-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 40px rgba(110, 75, 43, .17);
+}
+
+.memory-card:focus-visible {
+    outline: 3px solid #b58b60;
+    outline-offset: 4px;
+}
+
+.memory-date {
+    color: #b38a60;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.memory-card h3 {
+    font-size: 23px;
+    font-weight: normal;
+    color: #76513e;
+    margin-bottom: 9px;
+}
+
+.memory-card p {
+    font-size: 13px;
+    color: #927a68;
+    line-height: 1.7;
+}
+
+.memory-photo {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 11px;
+    margin-bottom: 14px;
+    display: block;
+    background: #eee0cd;
+}
+
+.photo-placeholder {
+    height: 150px;
+    border-radius: 11px;
+    margin-bottom: 14px;
+    background:
+        radial-gradient(circle at 30% 30%, #fff9ec, transparent 40%),
+        linear-gradient(135deg, #e9d5b9, #d8b99a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: #a67f59;
+}
+
+/* November 16: two side-by-side photos */
+.couple-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 14px;
+}
+
+.couple-photo {
+    overflow: hidden;
+    border-radius: 11px;
+    background: #fffaf1;
+}
+
+.couple-photo img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.couple-photo span {
+    display: block;
+    padding: 8px;
+    text-align: center;
+    color: #927a68;
+    font-size: 12px;
+}
+
+.memory-hint {
+    display: inline-block;
+    margin-top: 13px;
+    color: #b38a60;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* Final letter section */
+
+.final-note {
+    max-width: 690px;
+    margin: 0 auto 80px;
+    padding: 45px 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, .56);
+    border: 1px solid rgba(190, 153, 111, .3);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(110, 75, 43, .08);
+}
+
+.final-note .little-star {
+    font-size: 28px;
+    color: #c49b6d;
+    margin-bottom: 17px;
+}
+
+.final-note h3 {
+    color: #76513e;
+    font-size: 30px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.final-note p {
+    color: #927a68;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.letter-content {
+    display: none;
+    margin-top: 24px;
+    padding: 23px;
+    background: #fffaf1;
+    border-radius: 12px;
+    color: #76513e;
+    line-height: 2;
+    font-size: 15px;
+    text-align: left;
+    animation: appear 1s ease;
+}
+
+.letter-content.show {
+    display: block;
+}
+
+.back-button {
+    display: block;
+    margin: 0 auto 55px;
+    background: #76513e;
+    color: #fff8ec;
+    padding: 14px 26px;
+}
+
+/* =========================
+   MEMORY POPUP
+========================= */
+
+.memory-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(24, 21, 19, .65);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.memory-overlay.show {
+    display: flex;
+    animation: fadeIn .3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.memory-popup {
+    position: relative;
+    width: 100%;
+    max-width: 530px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border-radius: 20px;
+    background: #fff8ec;
+    color: #604a3a;
+    text-align: center;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .3);
+    animation: popupIn .4s ease;
+}
+
+@keyframes popupIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.popup-close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    background: transparent;
+    color: #96765b;
+    font-size: 24px;
+    padding: 5px 10px;
+    margin: 0;
+}
+
+#popupDate {
+    color: #b38a60;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin: 10px 0;
+}
+
+#popupTitle {
+    font-size: 30px;
+    color: #76513e;
+    font-weight: normal;
+    margin-bottom: 17px;
+}
+
+.popup-images {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.popup-images img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+#popupText {
+    color: #927a68;
+    font-size: 15px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.popup-heart {
+    margin-top: 20px;
+    font-size: 22px;
+    color: #c18a82;
+    animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 850px) {
+    .container {
+        min-height: 100vh;
+        flex-direction: column;
+        gap: 0;
+        padding: 15px;
+    }
+
+    #scene-container {
+        width: 100%;
+        height: 48vh;
+        min-height: 280px;
+    }
+
+    .content {
+        width: 100%;
+        padding: 10px 15px 50px;
+    }
+
+    h1 {
+        font-size: 46px;
+    }
+
+    .timeline {
+        padding: 10px 20px 10px 45px;
+    }
+
+    .timeline::before {
+        left: 17px;
+    }
+
+    .memory-row,
+    .memory-row:nth-child(even) {
+        justify-content: flex-start;
+        margin-bottom: 35px;
+        min-height: auto;
+    }
+
+    .timeline-dot {
+        left: 17px;
+        top: 30px;
+    }
+
+    .memory-card {
+        width: 100%;
+    }
+
+    .memory-header {
+        padding-top: 55px;
+    }
+
+    .memory-photo {
+        height: 210px;
+    }
+
+    .final-note {
+        margin: 0 20px 55px;
+        padding: 35px 22px;
+    }
+}
+
+@media(max-width: 420px) {
+    .memory-card h3 {
+        font-size: 20px;
+    }
+
+    .memory-photo {
+        height: 175px;
+    }
+
+    .memory-popup {
+        padding: 24px 18px;
+    }
+
+    .popup-images img {
+        height: 170px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- =================================
+     PAGE 1: CHRISTMAS SURPRISE
+================================= -->
+
+<section id="homePage">
+
+    <div class="container">
+
+        <div id="scene-container"></div>
+
+        <div class="content">
+
+            <div class="small-title">
+                ✦ DECEMBER 25 · CHRISTMAS DAY ✦
+            </div>
+
+            <h1>
+                Merry<br>
+                Christmas
+            </h1>
+
+            <div class="name">
+                Yu Xing 宝宝 ♡
+            </div>
+
+            <p class="description">
+                To someone who makes the world a little brighter.
+
+                <br><br>
+
+                May your Christmas be filled with warmth,
+                happiness, beautiful memories and
+                countless little reasons to smile.
+
+                <br><br>
+
+                Wishing you the most magical Christmas.
+
+                <br>
+                With love ♡
+            </p>
+
+            <!-- MUSIC PLAYER -->
+
+            <div class="music-box">
+
+                <h2>♫ A Song Just For You</h2>
+
+                <p class="song-name" id="songName">
+                    A little song to accompany your Christmas ♡
+                </p>
+
+                <button id="playButton">
+                    ▶ Play Music
+                </button>
+
+                <br>
+
+                <div class="volume-text">
+                    Volume
+                </div>
+
+                <input
+                    type="range"
+                    id="volume"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value="0.7"
+                >
+
+                <audio
+                    id="audio"
+                    src="Music/Music1.mp3"
+                    loop
+                    preload="auto">
+                </audio>
+
+            </div>
+
+            <!-- JOURNEY BUTTON -->
+
+            <button
+                class="journey-button"
+                onclick="openJourney()">
+
+                A Little Journey Through Us ♡
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <footer>
+        ✧ A LITTLE CHRISTMAS MAGIC, MADE JUST FOR YOU ✧
+    </footer>
+
+</section>
+
+
+<!-- =================================
+     PAGE 2: OUR STORY
+================================= -->
+
+<section id="memoriesPage">
+
+    <header class="memory-header">
+
+        <div class="memory-eyebrow">
+            A COLLECTION OF 宝宝和我的 LITTLE MOMENTS
+        </div>
+
+        <h2>Our Roadmap ♡</h2>
+
+        <p>
+            Some dates are just dates.
+            <br>
+            Others become memories we'll cherish for a lifetime.
+        </p>
+
+        <div class="header-decoration">
+            ✧ ───── ♡ ───── ✧
+        </div>
+
+    </header>
+
+<audio id="memoryMusic" loop>
+    <source src="Music/Music2.mp3" type="audio/mpeg">
+</audio>
+
+    <!-- TIMELINE -->
+
+    <div class="timeline">
+
+        <!-- NOVEMBER 16 -->
+
+        <div class="memory-row">
+
+            <div class="timeline-dot"></div>
+
+            <button
+                class="memory-card"
+                onclick="openMemory('firstDay')">
+
+                <div class="couple-photos">
+                    <div class="couple-photo">
+                        <img src="images/mine.jpg" alt="Me">
+                        <span>Me ♡</span>
+                    </div>
+
+                    <div class="couple-photo">
+                        <img src="images/babe.jpg" alt="Yu Xing">
+                        <span>Babe ♡</span>
+                    </div>
+                </div>
+
+                <div class="memory-date">
+                    NOVEMBER 16
+                </div>
+
+                <h3>The Beginning of Us</h3>
+
+                <p>
+                    The day our story officially began.
+                    One date that became the start of
+                    so many little memories.
+                </p>
+
+                <span class="memory-hint">
+                    OPEN THIS MEMORY ↗
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <!-- NOVEMBER 26 -->
+
+        <div class="memory-row">
+
+            <div class="timeline-dot"></div>
+
+            <button
+                class="memory-card"
+                onclick="openMemory('firstMovie')">
+
+                <img
+                    class="memory-photo"
+                    src="images/backroom.jpg"
+                    alt="Our first movie together"
+                    onerror="this.style.display='none';"
+                >
+
+                <div class="memory-date">
+                    NOVEMBER 26
+                </div>
+
+                <h3>Our First Movie</h3>
+
+                <p>
+                    Backroom — our first SCARY movie together.
+                </p>
+
+                <span class="memory-hint">
+                    OPEN THIS MEMORY ↗
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <!-- DECEMBER 16 -->
+
+<div class="memory-row">
+
+    <div class="timeline-dot"></div>
+
+    <button
+        class="memory-card"
+        onclick="openMemory('firstMonth')">
+
+        <img
+            class="memory-photo"
+            src="images/1m.jpg"
+            alt="Our one month anniversary"
+            onerror="this.style.display='none';"
+        >
+
+        <div class="memory-date">
+            DECEMBER 16
+        </div>
+
+        <h3>One Month Together</h3>
+
+        <p>
+            Our first MONTH.
+            One month down, and so much more
+            waiting ahead :D.
+        </p>
+
+        <span class="memory-hint">
+            OPEN THIS MEMORY ↗
+        </span>
+
+    </button>
+
+</div>
+
+
+        <!-- JANUARY 4 -->
+
+        <div class="memory-row">
+
+            <div class="timeline-dot"></div>
+
+            <button
+                class="memory-card"
+                onclick="openMemory('kingston')">
+
+                <img
+                    class="memory-photo"
+                    src="images/jellycat.jpg"
+                    alt="Our Kingston memory"
+                    onerror="this.style.display='none';"
+                >
+
+                <div class="memory-date">
+                    JANUARY 4
+                </div>
+
+                <h3>The Day of Which Im set FReE </h3>
+
+                <p>
+                    Kingston, January 4.
+                    宝宝等我，我好好陪你.
+                </p>
+
+                <span class="memory-hint">
+                    OPEN THIS MEMORY ↗
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- FINAL LETTER -->
+
+    <div class="final-note">
+
+        <div class="little-star">
+            ✧
+        </div>
+
+        <h3>And this is only the beginning...</h3>
+
+        <p>
+            Four dates, four little memories, and a story we're still figuring out as we go.
+            <br>
+            There's one more thing I want to share with you.
+        </p>
+
+        <button onclick="revealLetter()">
+            Open Your Little Letter ♡
+        </button>
+
+        <div class="letter-content" id="letterContent">
+
+            Yu Xing,
+
+            <br><br>
+
+            I wanted to make something a little different for you this Christmas. Not just an ordinary present, but something that brings together a few memories that mean a lot to me.
+
+            <br><br>
+
+            From November 16, to our first movie, our first month together, and our little Kingston memory. Looking back, it's funny how these little moments that seemed so ordinary at the time have become some of my favourite memories.
+
+            <br><br>
+
+            I hope that when you look through this page, you remember all these little moments and smile, just like I do.
+
+            <br><br>
+
+           I know sometimes I'm a bit of a 木头. There are times when I don't really know what to say or how to express myself. But well, you're already stuck with me now, so you'll just have to deal with it! Hahaha, just kidding.
+
+            <br><br>
+
+            But seriously, I hope that even when we have disagreements or when you're upset, I'm someone you feel comfortable coming to first. I want to be someone who listens to you, comforts you when you're feeling down, and reminds you that you don't have to deal with everything on your own.
+            <br><br>
+
+            I might not always know the perfect thing to say, but I'll always try my best to make you feel better and put a smile back on your face.
+
+            <br><br>
+
+            I don't know exactly what our next chapters will look like, but I know I'd love to keep writing this story with you. I'm looking forward to all the little memories we haven't made yet.
+
+            <br><br>
+
+            Merry Christmas, 宝宝.
+
+            <br><br>
+            Here's to us, to all the moments we've shared, and to all the memories still waiting for us.
+
+            <br><br>
+            I hope there are many more Christmases with you.
+            
+            <br><br>
+            With love ♡
+            <br><br>
+
+这个圣诞节，我想送给你一点不一样的东西。不只是一个普通的礼物，而是想把一些对我来说很特别的回忆，好好地保存下来。
+            <br><br>
+
+从 11 月 16 日，到我们的第一次看电影、在一起满一个月，还有我们在 Kingston 的小回忆。现在回头看看，才发现原来这些当时看起来很平常的小日子，已经变成了我最珍惜的回忆之一。
+
+
+            <br><br>
+
+            希望你打开这个页面的时候，也能想起这些小小的瞬间，然后像我一样，忍不住笑一笑。
+            <br><br>
+
+            我知道有时候我真的挺像一块木头的，有些话不知道怎么说，也不太会表达自己的想法。不过嘛，反正你现在已经被我缠上了，那就只能认命啦！哈哈哈，开玩笑的。
+            <br><br>
+
+            但我是认真的，我希望以后就算我们偶尔闹别扭，或者你有什么不开心、觉得委屈的时候，我都能成为你第一个想找的人。
+
+            <br><br>
+
+            我想成为那个愿意听你说话、在你难过的时候陪着你、哄你开心的人。我希望你知道，不管发生什么，你都不用一个人面对。
+            <br><br>
+
+            可能有时候我也不知道该说些什么才是最好的，但我会尽力去理解你，让你感觉好一点，也希望每次你不开心的时候，我都能让你重新露出笑容。
+            <br><br>
+
+            我不知道以后每一个篇章会是什么样子，但我知道，我很想继续和你一起写下我们的故事，也很期待那些还没发生、但以后会属于我们的回忆。
+            <br><br>
+            圣诞快乐，宝宝
+            <br><br>
+            希望以后的我们，还能一起创造很多很多美好的回忆。谢谢你出现在我的生活里。            
+            <br><br>
+            也希望未来的很多个圣诞节，都能有你在身边。 
+        <br><br>
+            爱你 ♡
+        </div>
+
+    </div>
+
+
+    <button
+        class="back-button"
+        onclick="backToChristmas()">
+
+        ← Back to Christmas
+
+    </button>
+
+    <footer style="color:#a78b70;">
+        MADE WITH LOVE · FOR YU XING WENG ♡
+    </footer>
+
+</section>
+
+
+<!-- =================================
+     MEMORY POPUP
+================================= -->
+
+<div
+    class="memory-overlay"
+    id="memoryOverlay"
+    onclick="closeMemoryOutside(event)">
+
+    <div class="memory-popup">
+
+        <button
+            class="popup-close"
+            onclick="closeMemory()"
+            aria-label="Close memory">
+
+            ×
+
+        </button>
+
+        <div id="popupDate"></div>
+
+        <h2 id="popupTitle"></h2>
+
+        <div id="popupImages" class="popup-images"></div>
+
+        <p id="popupText"></p>
+
+        <div class="popup-heart">
+            ♡
+        </div>
+
+        <button onclick="closeMemory()">
+            Keep This Memory ♡
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     PAGE NAVIGATION + MEMORIES
+================================= -->
+
+<script>
+const memoryMusic = document.getElementById("memoryMusic");
+
+const homePage = document.getElementById("homePage");
+const memoriesPage = document.getElementById("memoriesPage");
+
+function openJourney() {
+
+    homePage.style.display = "none";
+    memoriesPage.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
+    });
+
+    memoriesPage.style.animation = "none";
+    void memoriesPage.offsetWidth;
+    memoriesPage.style.animation = "pageEnter 1s ease";
+}
+
+function backToChristmas() {
+
+    memoriesPage.style.display = "none";
+    homePage.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
+    });
+
+    // Refresh the 3D tree dimensions
+    window.dispatchEvent(new Event("resize"));
+}
+
+
+/* =================================
+   CLICKABLE MEMORY CONTENT
+================================= */
+
+const memories = {
+
+    firstDay: {
+        date: "NOVEMBER 16",
+        title: "The Beginning of Us ♡",
+        images: ["images/mine.jpg", "images/babe.jpg"],
+        text:
+            "November 16.\n\n" +
+            "The day we officially became us.\n\n" +
+            "It's funny how one date on a calendar " +
+            "can become something so meaningful. " +
+            "I wanted to make sure this day had " +
+            "a little place in our story forever."
+    },
+
+    firstMovie: {
+        date: "NOVEMBER 26",
+        title: "Our First Movie 🎬",
+        image: "images/backroom.jpg",
+        text:
+            "Our first movie together: Backroom.\n\n" +
+            "One of those little dates that deserves " +
+            "its own page in our story.\n\n" +
+            "I wanted to keep this picture here " +
+            "so we can always look back at it."
+    },
+
+    firstMonth: {
+    date: "DECEMBER 16",
+    title: "One Month Together ♡",
+    image: "images/m1.jpg",
+    text:
+        "Our first month together.\n\n" +
+        "One month of being us, and the beginning " +
+        "of so many more memories to come.\n\n" +
+        "A small milestone, but one worth " +
+        "celebrating and remembering."
+},
+
+    kingston: {
+        date: "JANUARY 4",
+        title: "A Little Kingston Memory",
+        image: "images/jellycat.jpg",
+        text:
+            "January 4 — Kingston.\n\n" +
+            "Another date I wanted to save in " +
+            "our little collection of memories.\n\n" +
+            "And of course, a Jellycat deserves " +
+            "a place in our scrapbook too. ♡"
+    }
+
+};
+
+
+function openMemory(memoryKey) {
+
+    const memory = memories[memoryKey];
+
+    if (!memory) return;
+
+    document.getElementById("popupDate").textContent =
+        memory.date;
+
+    document.getElementById("popupTitle").textContent =
+        memory.title;
+
+    document.getElementById("popupText").textContent =
+        memory.text;
+
+    const popupImages = document.getElementById("popupImages");
+
+    popupImages.replaceChildren();
+
+    let imagePaths = [];
+
+    if (memory.images) {
+        imagePaths = memory.images;
+    } else if (memory.image) {
+        imagePaths = [memory.image];
+    }
+
+    if (imagePaths.length > 0) {
+
+        popupImages.style.display = "grid";
+
+        imagePaths.forEach((path, index) => {
+
+            const img = document.createElement("img");
+
+            img.src = path;
+            img.alt = index === 0 ? "Me" : "Yu Xing";
+
+            img.onerror = function() {
+                this.style.display = "none";
+            };
+
+            popupImages.appendChild(img);
+
+        });
+
+    } else {
+
+        popupImages.style.display = "none";
+
+    }
+
+    document.getElementById("memoryOverlay")
+        .classList.add("show");
+
+    document.body.style.overflow = "hidden";
+}
+
+
+function closeMemory() {
+
+    document.getElementById("memoryOverlay")
+        .classList.remove("show");
+
+    document.body.style.overflow = "";
+}
+
+
+function closeMemoryOutside(event) {
+
+    if (event.target.id === "memoryOverlay") {
+        closeMemory();
+    }
+
+}
+
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeMemory();
+    }
+
+});
+
+
+/* =================================
+   FINAL LETTER
+================================= */
+
+function revealLetter() {
+
+    const letter = document.getElementById("letterContent");
+
+    letter.classList.toggle("show");
+
+    if (letter.classList.contains("show")) {
+
+        setTimeout(() => {
+            letter.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }, 100);
+
+    }
+
+}
+
+</script>
+
+
+<!-- =================================
+     THREE.JS CHRISTMAS TREE
+================================= -->
+
+<script type="module">
+
+import * as THREE from
+"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
+
+const container = document.getElementById("scene-container");
+
+const scene = new THREE.Scene();
+
+scene.background = null;
+scene.fog = new THREE.FogExp2(0x101d34, 0.018);
+
+
+const camera = new THREE.PerspectiveCamera(
+    45,
+    container.clientWidth / container.clientHeight,
+    0.1,
+    1000
+);
+
+camera.position.set(0, 4, 11);
+camera.lookAt(0, 3, 0);
+
+
+const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: true
+});
+
+renderer.setSize(
+    container.clientWidth,
+    container.clientHeight
+);
+
+renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+);
+
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.3;
+
+container.appendChild(renderer.domElement);
+
+
+/* LIGHTING */
+
+const ambient = new THREE.AmbientLight(0xffffff, 1.5);
+scene.add(ambient);
+
+const moonLight = new THREE.DirectionalLight(0xb5d5ff, 2);
+moonLight.position.set(-5, 10, 8);
+scene.add(moonLight);
+
+const warmLight = new THREE.PointLight(0xffb94d, 35, 15);
+warmLight.position.set(3, 5, 3);
+scene.add(warmLight);
+
+
+/* TREE GROUP */
+
+const tree = new THREE.Group();
+scene.add(tree);
+
+
+/* TREE TRUNK */
+
+const trunk = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.35, 0.45, 1.4, 16),
+    new THREE.MeshStandardMaterial({
+        color: 0x704322,
+        roughness: 0.9
+    })
+);
+
+trunk.position.y = 0.7;
+trunk.castShadow = true;
+tree.add(trunk);
+
+
+/* TREE BRANCHES */
+
+function createBranch(radius, height, y, color) {
+
+    const geometry = new THREE.ConeGeometry(
+        radius, height, 64, 4
+    );
+
+    const material = new THREE.MeshStandardMaterial({
+        color: color,
+        roughness: 0.85,
+        metalness: 0.05
+    });
+
+    const branch = new THREE.Mesh(geometry, material);
+
+    branch.position.y = y;
+    branch.castShadow = true;
+    branch.receiveShadow = true;
+
+    tree.add(branch);
+}
+
+createBranch(2.2, 3.4, 2.4, 0x17633b);
+createBranch(1.8, 3.1, 3.6, 0x197545);
+createBranch(1.35, 2.7, 4.8, 0x23834c);
+createBranch(0.9, 2.2, 5.8, 0x2b9255);
+
+
+/* TREE STAR */
+
+const starShape = new THREE.Shape();
+
+for (let i = 0; i < 10; i++) {
+
+    const angle = i * Math.PI / 5 - Math.PI / 2;
+
+    const radius = i % 2 === 0 ? 0.55 : 0.24;
+
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+
+    if (i === 0) {
+        starShape.moveTo(x, y);
+    } else {
+        starShape.lineTo(x, y);
+    }
+}
+
+starShape.closePath();
+
+const starGeometry = new THREE.ExtrudeGeometry(
+    starShape,
+    {
+        depth: 0.15,
+        bevelEnabled: true,
+        bevelThickness: 0.06,
+        bevelSize: 0.05,
+        bevelSegments: 3
+    }
+);
+
+const starMaterial = new THREE.MeshStandardMaterial({
+    color: 0xffd45c,
+    emissive: 0xffa900,
+    emissiveIntensity: 2,
+    metalness: 0.7,
+    roughness: 0.2
+});
+
+const star = new THREE.Mesh(starGeometry, starMaterial);
+
+star.position.set(0, 7.15, 0);
+star.castShadow = true;
+
+tree.add(star);
+
+
+const starGlow = new THREE.PointLight(0xffc44d, 20, 5);
+starGlow.position.set(0, 7.3, 0);
+tree.add(starGlow);
+
+
+/* ORNAMENTS */
+
+const ornamentColors = [
+    0xd82f38,
+    0xffd05c,
+    0x8acdf2,
+    0xf5eee0,
+    0xe8a5ba
+];
+
+const ornamentMaterials = ornamentColors.map(color =>
+    new THREE.MeshStandardMaterial({
+        color: color,
+        metalness: 0.7,
+        roughness: 0.2,
+        emissive: color,
+        emissiveIntensity: 0.15
+    })
+);
+
+const sphereGeometry = new THREE.SphereGeometry(
+    0.12, 24, 24
+);
+
+const ornamentPositions = [
+    [0.7, 1.8, 1.1],
+    [-0.8, 2.2, 1.2],
+    [1.1, 2.7, 0.5],
+    [-1.1, 3.0, 0.7],
+    [0.4, 3.6, 1.1],
+    [-0.6, 4.0, 0.8],
+    [0.9, 4.4, 0.4],
+    [-0.8, 4.7, 0.4],
+    [0.3, 5.3, 0.5],
+    [-0.3, 5.8, 0.3],
+    [1.2, 1.4, -0.2],
+    [-1.4, 2.1, -0.3],
+    [0.8, 3.3, -0.8],
+    [-0.9, 3.8, -0.6],
+    [0.5, 4.9, -0.5]
+];
+
+ornamentPositions.forEach((position, i) => {
+
+    const ornament = new THREE.Mesh(
+        sphereGeometry,
+        ornamentMaterials[i % ornamentMaterials.length]
+    );
+
+    ornament.position.set(...position);
+    ornament.castShadow = true;
+
+    tree.add(ornament);
+
+});
+
+
+/* CHRISTMAS LIGHTS */
+
+const lightColors = [
+    0xffd66b,
+    0xff5555,
+    0x78d9ff,
+    0xffffff
+];
+
+const bulbs = [];
+
+for (let i = 0; i < 65; i++) {
+
+    const y = 1.2 + Math.random() * 5.2;
+
+    const radius = 2.1 * (1 - (y - 0.7) / 7.1);
+
+    const angle = i * 2.399;
+
+    const x = Math.cos(angle) * radius;
+    const z = Math.sin(angle) * radius;
+
+    const material = new THREE.MeshBasicMaterial({
+        color: lightColors[i % lightColors.length]
+    });
+
+    const bulb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.055, 12, 12),
+        material
+    );
+
+    bulb.position.set(x, y, z);
+
+    tree.add(bulb);
+    bulbs.push(bulb);
+
+}
+
+
+/* SNOWY GROUND */
+
+const ground = new THREE.Mesh(
+    new THREE.CircleGeometry(200, 64),
+    new THREE.MeshStandardMaterial({
+        color: 0xdce9f2,
+        roughness: 1
+    })
+);
+
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.03;
+ground.receiveShadow = true;
+
+scene.add(ground);
+
+
+/* PRESENTS */
+
+function createPresent(x, z, color, size) {
+
+    const group = new THREE.Group();
+
+    const box = new THREE.Mesh(
+        new THREE.BoxGeometry(size, size, size),
+        new THREE.MeshStandardMaterial({
+            color: color,
+            metalness: 0.25,
+            roughness: 0.4
+        })
+    );
+
+    group.add(box);
+
+    const ribbonMaterial = new THREE.MeshStandardMaterial({
+        color: 0xffd77a,
+        metalness: 0.6
+    });
+
+    const ribbon1 = new THREE.Mesh(
+        new THREE.BoxGeometry(
+            size * 0.16,
+            size * 1.02,
+            size * 1.02
+        ),
+        ribbonMaterial
+    );
+
+    const ribbon2 = new THREE.Mesh(
+        new THREE.BoxGeometry(
+            size * 1.02,
+            size * 1.02,
+            size * 0.16
+        ),
+        ribbonMaterial
+    );
+
+    group.add(ribbon1, ribbon2);
+
+    group.position.set(x, size / 2, z);
+
+    scene.add(group);
+}
+
+createPresent(-2.1, 1, 0xb92d37, 0.85);
+createPresent(2.1, 0.8, 0xe4b44e, 0.7);
+createPresent(1.5, -1.1, 0x287b57, 0.9);
+
+
+/* SNOW PARTICLES */
+
+const snowCount = 1200;
+
+const snowGeometry = new THREE.BufferGeometry();
+
+const snowPositions = new Float32Array(snowCount * 3);
+
+for (let i = 0; i < snowCount; i++) {
+
+    snowPositions[i * 3] = (Math.random() - 0.5) * 30;
+    snowPositions[i * 3 + 1] = Math.random() * 18;
+    snowPositions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+
+}
+
+snowGeometry.setAttribute(
+    "position",
+    new THREE.BufferAttribute(snowPositions, 3)
+);
+
+const snowMaterial = new THREE.PointsMaterial({
+    color: 0xffffff,
+    size: 0.055,
+    transparent: true,
+    opacity: 0.8
+});
+
+const snow = new THREE.Points(
+    snowGeometry,
+    snowMaterial
+);
+
+scene.add(snow);
+
+
+/* ANIMATION */
+
+const clock = new THREE.Clock();
+
+function animate() {
+
+    requestAnimationFrame(animate);
+
+    const time = clock.getElapsedTime();
+
+    // Slowly rotating tree
+    tree.rotation.y = Math.sin(time * 0.25) * 0.3;
+
+    // Star movement
+    star.rotation.y = Math.sin(time * 0.8) * 0.25;
+    star.scale.setScalar(1 + Math.sin(time * 2) * 0.04);
+
+    // Twinkling lights
+    bulbs.forEach((bulb, i) => {
+
+        bulb.material.opacity =
+            0.6 + Math.sin(time * 3 + i) * 0.4;
+
+    });
+
+    // Falling snow
+    const positions = snow.geometry.attributes.position.array;
+
+    for (let i = 0; i < snowCount; i++) {
+
+        positions[i * 3 + 1] -= 0.025;
+
+        positions[i * 3] +=
+            Math.sin(time + i) * 0.002;
+
+        if (positions[i * 3 + 1] < 0) {
+            positions[i * 3 + 1] = 18;
+        }
+
+    }
+
+    snow.geometry.attributes.position.needsUpdate = true;
+
+    renderer.render(scene, camera);
+
+}
+
+animate();
+
+
+/* RESIZE */
+
+function resizeScene() {
+
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    if (!width || !height) return;
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(width, height);
+
+}
+
+window.addEventListener("resize", resizeScene);
+
+
+/* =================================
+   MUSIC PLAYER
+================================= */
+
+const audio = document.getElementById("audio");
+
+const playButton = document.getElementById("playButton");
+
+const volume = document.getElementById("volume");
+
+audio.volume = 0.7;
+
+playButton.addEventListener("click", async () => {
+
+    if (audio.paused) {
+
+        try {
+
+            await audio.play();
+
+            playButton.textContent = "❚❚ Pause Music";
+
+        } catch (error) {
+
+            alert(
+                "The music could not be played. " +
+                "Check that Music/Music1.mp3 exists."
+            );
+
+        }
+
+    } else {
+
+        audio.pause();
+
+        playButton.textContent = "▶ Play Music";
+
+    }
+
+});
+
+
+volume.addEventListener("input", () => {
+
+    audio.volume = Number(volume.value);
+
+});
+
+
+audio.addEventListener("ended", () => {
+
+    playButton.textContent = "▶ Play Music";
+
+});
+
+audio.addEventListener("pause", () => {
+
+    playButton.textContent = "▶ Play Music";
+
+});
+
+audio.addEventListener("play", () => {
+
+    playButton.textContent = "❚❚ Pause Music";
+
+});
+
+</script>
+
+</body>
+</html>
